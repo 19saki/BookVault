@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f0f11">
+  <title>BookVault Depth</title>
+  <link rel="stylesheet" href="depth-viz.css">
+  <script>
+    (function () {
+      var appearance = new URLSearchParams(location.search).get('appearance');
+      if (appearance === 'light') {
+        document.documentElement.classList.add('appearance-light');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = '#f3f0ea';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="activity" aria-labelledby="activity-title">
+    <header class="page-header">
+      <div>
+        <h1 id="activity-title">BookVault 使用深度</h1>
+        <p class="chart-period" id="chart-period"></p>
+      </div>
+      <div class="view-switch" role="group" aria-label="视图">
+        <button type="button" data-view="daily" aria-pressed="true" aria-controls="activity-chart">Daily</button>
+        <button type="button" data-view="weekly" aria-pressed="false" aria-controls="activity-chart">Weekly</button>
+        <button type="button" data-view="cumulative" aria-pressed="false" aria-controls="activity-chart">Cumulative</button>
+      </div>
+    </header>
+
+    <div class="chart" id="activity-chart" role="group" aria-label="每日使用深度" aria-describedby="chart-period chart-instructions" tabindex="0">
+      <p id="chart-instructions" class="sr-only">方向键浏览，加减键缩放，Esc 关闭详情。</p>
+      <div class="scene" aria-hidden="true">
+        <div class="chart-axis">
+          <div class="month-labels"></div>
+        </div>
+      </div>
+      <p class="chart-notice" role="status">Loading 3D…</p>
+      <div class="tooltip" aria-hidden="true" data-open="false">
+        <div class="tooltip-meta" hidden>
+          <span class="tooltip-date"></span>
+          <span class="tooltip-automation"></span>
+        </div>
+        <strong class="tooltip-value"></strong>
+      </div>
+      <p class="chart-details sr-only" role="status"></p>
+    </div>
+
+    <footer class="chart-footer" data-ready="false">
+      <div class="camera-modes" role="group" aria-label="相机">
+        <button type="button" data-camera="top" aria-pressed="true" aria-controls="activity-chart">Top view</button>
+        <button type="button" data-camera="3d" aria-pressed="false" aria-controls="activity-chart">3D view</button>
+      </div>
+    </footer>
+  </main>
+  <script src="depth-viz.js"></script>
+</body>
+</html>

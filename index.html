@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookVault — 网页收藏夹</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="BookVault.ico" type="image/x-icon" />
+</head>
+<body class="boot">
+
+  <!-- Winter snow overlay — only on main app -->
+  <canvas id="snow-canvas" class="snow-canvas is-pending" aria-hidden="true"></canvas>
+
+  <!-- Splash (ASCII scrambling — always shown on open) -->
+  <div class="splash" id="splash" aria-label="开屏">
+    <canvas id="splash-canvas"></canvas>
+    <div class="splash-logo" aria-hidden="true">
+      <img id="splash-source"
+        src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%22360%22%20viewBox%3D%220%200%201600%20360%22%3E%3Ctext%20x%3D%22800%22%20y%3D%22248%22%20font-family%3D%22Arial%20Black%2C%20Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%22240%22%20font-weight%3D%22900%22%20fill%3D%22%23ffffff%22%20text-anchor%3D%22middle%22%3EBookVault%3C%2Ftext%3E%3C%2Fsvg%3E"
+        alt="" />
+    </div>
+    <div class="splash-meta">
+      <span class="splash-brand">BookVault</span>
+    </div>
+    <p class="splash-hint">移动光标 · 点击任意处进入</p>
+  </div>
+
+  <!-- App -->
+  <div class="app" id="app" hidden>
+    <div class="grain" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <span class="logo-name">BookVault</span>
+        </div>
+        <button class="sidebar-toggle" id="btn-sidebar-toggle" type="button" title="收起侧边栏" aria-label="收起侧边栏" aria-expanded="true">
+          <!-- ChatGPT / PanelLeft style -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M9 3v18" stroke="currentColor" stroke-width="1.75"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn-new" id="btn-new-folder" type="button" title="新建文件夹">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="12" y1="11" x2="12" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-label">新建文件夹</span>
+        </button>
+        <button class="btn-new btn-new-bookmark" id="btn-new-bookmark" type="button" title="新建书签">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+            <line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-label">新建书签</span>
+        </button>
+      </div>
+
+      <nav class="folder-tree" id="folder-tree"></nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-footer-btn" id="btn-settings" type="button" title="控制台">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="nav-label">控制台</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="main-header">
+        <div class="breadcrumb" id="breadcrumb"><span>全部收藏</span></div>
+        <div class="main-header-actions">
+          <div class="search-wrap">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input class="search-input" id="search-input" type="text" placeholder="搜索收藏…" autocomplete="off"/>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-shell">
+        <div class="content-area" id="content-area"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="empty-title">这里还没有内容</p>
+          <p class="empty-sub">点击左侧按钮添加文件夹或书签</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Centered matte control deck -->
+  <div class="settings-overlay" id="settings-overlay" hidden></div>
+  <div class="settings-deck" id="settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="deck-topbar">
+      <div class="deck-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="settings-title">BookVault Control Deck</span>
+      </div>
+      <button class="theme-btn" id="settings-close" type="button">关闭</button>
+    </div>
+
+    <div class="console-shell">
+      <div class="hardware-grid">
+        <div class="switches-col">
+          <div class="switch-housing">
+            <div class="switch-well" id="switch-splash" role="switch" tabindex="0" data-state="on" aria-checked="true" aria-label="开屏动画">
+              <span class="switch-label on-txt">开屏</span>
+              <span class="switch-label off-txt">关</span>
+              <div class="clay-thumb"><span class="pill-led"></span></div>
+            </div>
+          </div>
+          <div class="switch-housing">
+            <div class="switch-well" id="switch-snow" role="switch" tabindex="0" data-state="on" aria-checked="true" aria-label="降雪">
+              <span class="switch-label on-txt">降雪</span>
+              <span class="switch-label off-txt">关</span>
+              <div class="clay-thumb"><span class="pill-led"></span></div>
+            </div>
+          </div>
+          <div class="switch-housing">
+            <div class="switch-well" id="switch-capitalize" role="switch" tabindex="0" data-state="off" aria-checked="false" aria-label="首字母大写">
+              <span class="switch-label on-txt">首字母</span>
+              <span class="switch-label off-txt">关</span>
+              <div class="clay-thumb"><span class="pill-led"></span></div>
+            </div>
+          </div>
+          <div class="switch-housing">
+            <div class="switch-well" id="switch-clipboard" role="switch" tabindex="0" data-state="off" aria-checked="false" aria-label="剪贴板自动填入">
+              <span class="switch-label on-txt">剪贴板</span>
+              <span class="switch-label off-txt">关</span>
+              <div class="clay-thumb"><span class="pill-led"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dial-housing">
+          <div class="dial-well">
+            <button class="clay-dial" id="appearance-dial" type="button" aria-pressed="false" data-active="false">
+              <span class="dial-text" id="appearance-dial-text">DARK</span>
+              <span class="dial-led"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deck-section">
+        <div class="deck-section-label">主题色</div>
+        <div class="theme-swatches" id="theme-swatches"></div>
+      </div>
+
+      <div class="deck-section">
+        <div class="deck-section-label">备份文件夹</div>
+        <p class="deck-hint" id="backup-folder-status">先选择一个文件夹；之后点击「备份到文件夹」才会写入（不会后台自动弹权限）。</p>
+        <div class="deck-actions" style="margin-top:10px">
+          <button class="data-btn" id="btn-pick-backup-folder" type="button">选择备份文件夹</button>
+          <button class="data-btn" id="btn-clear-backup-folder" type="button">清除配置</button>
+        </div>
+      </div>
+
+      <div class="telemetry-bar">
+        <div class="status-pill">
+          <span class="brand-dot"></span>
+          <span>点击备份 · 写入所选目录</span>
+        </div>
+        <span id="backup-folder-chip">未配置文件夹</span>
+      </div>
+
+      <div class="deck-actions">
+        <button class="data-btn" id="btn-export" type="button">备份到文件夹</button>
+        <button class="data-btn" id="btn-import" type="button">导入 JSON</button>
+        <button class="data-btn" id="btn-clear-favicons" type="button">刷新网站图标</button>
+      </div>
+      <input type="file" id="import-file-input" accept=".json" hidden />
+    </div>
+  </div>
+
+  <!-- Context menu -->
+  <div class="context-menu" id="context-menu" hidden>
+    <button class="ctx-item" id="ctx-edit" type="button">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="ctx-edit-label">编辑</span>
+    </button>
+    <button class="ctx-item ctx-fav-item" id="ctx-fav" type="button" hidden>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="ctx-fav-label">添加收藏</span>
+    </button>
+    <div class="ctx-divider" id="ctx-fav-divider" hidden></div>
+    <div class="ctx-divider"></div>
+    <button class="ctx-item ctx-danger" id="ctx-delete" type="button">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+        <polyline points="3 6 5 6 21 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 11v6M14 11v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      删除
+    </button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title"></h3>
+        <button class="modal-close" id="modal-close" type="button" aria-label="关闭">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+            <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="modal-cancel" type="button">取消</button>
+        <button class="btn-confirm" id="modal-confirm" type="button">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="snow.js"></script>
+  <script src="backup.js"></script>
+  <script src="depth.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

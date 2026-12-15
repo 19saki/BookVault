@@ -1,0 +1,139 @@
+{
+  "type": "bookvault-bundle",
+  "version": 1,
+  "exportedAt": "2026-12-15T08:30:04.184Z",
+  "bookmarks": {
+    "type": "folder",
+    "id": "root",
+    "name": "root",
+    "children": [
+      {
+        "type": "folder",
+        "id": "m4ipw0mmxoc4qpl",
+        "name": "工作",
+        "children": [
+          {
+            "type": "bookmark",
+            "id": "ny0y6p4mxoc4qpl",
+            "name": "TEST-FLUSH-1797321244319",
+            "url": "https://github.com",
+            "description": "代码托管与协作",
+            "createdAt": 1797316992057,
+            "isFavorite": true,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "0po77szmxoc4qpl",
+            "name": "Linear",
+            "url": "https://linear.app",
+            "description": "项目管理",
+            "createdAt": 1797316992057,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "sodwixhmxoc4qpl",
+            "name": "Vercel",
+            "url": "https://vercel.com",
+            "description": "前端部署",
+            "createdAt": 1797316992057,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "id": "ey42b8lmxoc4qpl",
+        "name": "设计",
+        "children": [
+          {
+            "type": "bookmark",
+            "id": "ue14kdkmxoc4qpl",
+            "name": "Figma",
+            "url": "https://figma.com",
+            "description": "协作设计工具",
+            "createdAt": 1797316992057,
+            "isFavorite": true,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "8q7alcnmxoc4qpl",
+            "name": "Dribbble",
+            "url": "https://dribbble.com",
+            "description": "设计灵感",
+            "createdAt": 1797316992057,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "id": "cb1rfp7mxoc4qpl",
+        "name": "常用",
+        "children": [
+          {
+            "type": "bookmark",
+            "id": "pwvj0jvmxoc4qpl",
+            "name": "Google",
+            "url": "https://google.com",
+            "description": "搜索引擎",
+            "createdAt": 1797316992057,
+            "isFavorite": true,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "7vtwmpvmxoc4qpl",
+            "name": "YouTube",
+            "url": "https://youtube.com",
+            "description": "视频平台",
+            "createdAt": 1797316992057,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "h7nlbpemxoc4qpl",
+            "name": "Wikipedia",
+            "url": "https://wikipedia.org",
+            "description": "百科全书",
+            "createdAt": 1797316992057,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          }
+        ]
+      }
+    ]
+  },
+  "depth": {
+    "type": "bookvault-depth",
+    "exportedAt": "2026-12-15T08:30:04.184Z",
+    "days": {
+      "2026-12-15": {
+        "ms": 2272693,
+        "opens": 9
+      }
+    }
+  }
+}

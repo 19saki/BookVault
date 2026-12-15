@@ -1,0 +1,354 @@
+{
+  "type": "bookvault-bundle",
+  "version": 1,
+  "exportedAt": "2026-12-15T08:29:11.389Z",
+  "bookmarks": {
+    "type": "folder",
+    "id": "root",
+    "name": "root",
+    "children": [
+      {
+        "type": "folder",
+        "id": "d6cm85cmq0h0ptk",
+        "name": "游戏",
+        "children": [
+          {
+            "type": "folder",
+            "id": "3j35hrlmq3nrym6",
+            "name": "Minecraft",
+            "children": [
+              {
+                "type": "bookmark",
+                "id": "plsgpxkmq0h131i",
+                "name": "MC投影蓝图在线生成器",
+                "url": "https://redenmc.com/zh_cn/litematica",
+                "description": "",
+                "createdAt": 1780636554918,
+                "isFavorite": false,
+                "clickCount": 16,
+                "lastAccessed": 1783710484712,
+                "favicon": null
+              },
+              {
+                "type": "bookmark",
+                "id": "4eu68dcmq6iose9",
+                "name": "挂",
+                "url": "https://mod.sail814.top/",
+                "description": "",
+                "createdAt": 1781002137537,
+                "isFavorite": false,
+                "clickCount": 2,
+                "lastAccessed": 1781005318422,
+                "favicon": null
+              },
+              {
+                "type": "bookmark",
+                "id": "648hxv9mq6j0m8c",
+                "name": "挂汉化",
+                "url": "https://dingzhen-vape.github.io/ClientDownloadWeb/",
+                "description": "",
+                "createdAt": 1781002689420,
+                "isFavorite": false,
+                "clickCount": 0,
+                "lastAccessed": null,
+                "favicon": null
+              },
+              {
+                "type": "bookmark",
+                "id": "4f9j1fnmqcay7lt",
+                "name": "Wurstclient",
+                "url": "https://www.wurstclient.net/",
+                "description": "",
+                "createdAt": 1781351937281,
+                "isFavorite": false,
+                "clickCount": 0,
+                "lastAccessed": null,
+                "favicon": null
+              },
+              {
+                "type": "bookmark",
+                "id": "dn0blfcmr9i59og",
+                "name": "艺术站",
+                "url": "https://mcpixelart.com/",
+                "description": "",
+                "createdAt": 1783359407680,
+                "isFavorite": false,
+                "clickCount": 0,
+                "lastAccessed": null,
+                "favicon": null
+              },
+              {
+                "type": "bookmark",
+                "id": "g5s3ow8mr9iz10x",
+                "name": "minecraftart.netlify.app",
+                "url": "https://minecraftart.netlify.app/",
+                "description": "",
+                "createdAt": 1783360796145,
+                "isFavorite": false,
+                "clickCount": 1,
+                "lastAccessed": 1783675282581,
+                "favicon": null
+              },
+              {
+                "type": "bookmark",
+                "id": "jwswypxmr9ji79y",
+                "name": "objtoschematic.com",
+                "url": "https://objtoschematic.com/editor",
+                "description": "",
+                "createdAt": 1783361690710,
+                "isFavorite": false,
+                "clickCount": 2,
+                "lastAccessed": 1783676228830,
+                "favicon": null
+              }
+            ]
+          },
+          {
+            "type": "folder",
+            "id": "5t1olppmq3nsh4g",
+            "name": "MC开服相关",
+            "children": [
+              {
+                "type": "folder",
+                "id": "7dp0zurmq3nwur2",
+                "name": "资料",
+                "children": [
+                  {
+                    "type": "bookmark",
+                    "id": "veodan2mq3nx8uh",
+                    "name": "MC wiki 架设Java版服务器",
+                    "url": "https://zh.minecraft.wiki/w/Tutorial:%E6%9E%B6%E8%AE%BEJava%E7%89%88%E6%9C%8D%E5%8A%A1%E5%99%A8",
+                    "description": "",
+                    "createdAt": 1780829531657,
+                    "isFavorite": false,
+                    "clickCount": 1,
+                    "lastAccessed": 1780829533140,
+                    "favicon": null
+                  },
+                  {
+                    "type": "bookmark",
+                    "id": "4pcgxc5mq3p2r13",
+                    "name": "Fabric开服下载",
+                    "url": "https://fabricmc.net/use/installer/",
+                    "description": "",
+                    "createdAt": 1780831468119,
+                    "isFavorite": false,
+                    "clickCount": 0,
+                    "lastAccessed": null,
+                    "favicon": null
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "bookmark",
+            "id": "sk8tf9dmrhmghqb",
+            "name": "帕鲁图鉴",
+            "url": "https://paldb.cn/pals",
+            "description": "",
+            "createdAt": 1783850379203,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "id": "qivf9mfmppqah62",
+        "name": "工具",
+        "children": [
+          {
+            "type": "folder",
+            "id": "uwn5kt0mppqbjqg",
+            "name": "Mermaid",
+            "children": [
+              {
+                "type": "bookmark",
+                "id": "md5cdjhmppqb4he",
+                "name": "Modern-mermaid",
+                "url": "https://modern-mermaid.live/",
+                "description": "",
+                "createdAt": 1779987011954,
+                "isFavorite": false,
+                "clickCount": 0,
+                "lastAccessed": null,
+                "favicon": null
+              }
+            ]
+          },
+          {
+            "type": "bookmark",
+            "id": "nb7iqm1mpz1l8qu",
+            "name": "Notebooklm",
+            "url": "https://notebooklm.google.com/",
+            "description": "",
+            "createdAt": 1780550155398,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "apsw40ymr9hlxnl",
+            "name": "Ai像素画2完美像素",
+            "url": "https://theamusing.github.io/perfectPixel_webdemo/",
+            "description": "",
+            "createdAt": 1783358505633,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "id": "zfif71dmpy2ppap",
+        "name": "学习",
+        "children": [
+          {
+            "type": "bookmark",
+            "id": "r1b7gl4mpy2pu8o",
+            "name": "微信读书",
+            "url": "https://weread.qq.com/",
+            "description": "",
+            "createdAt": 1780491583320,
+            "isFavorite": false,
+            "clickCount": 2,
+            "lastAccessed": 1780550619389,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "kkw8pl0mxofvu1w",
+            "name": "Github",
+            "url": "https://github.com/",
+            "description": "",
+            "createdAt": 1797323294948,
+            "isFavorite": true,
+            "clickCount": 1,
+            "lastAccessed": 1797323308041,
+            "favicon": null
+          }
+        ]
+      },
+      {
+        "type": "folder",
+        "id": "fyed69emppcqucx",
+        "name": "AI",
+        "children": [
+          {
+            "type": "bookmark",
+            "id": "49ek7icmppcrctl",
+            "name": "Claude",
+            "url": "https://claude.ai/new",
+            "description": "yyds",
+            "createdAt": 1779964254633,
+            "isFavorite": false,
+            "clickCount": 21,
+            "lastAccessed": 1781176400195,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "we6u338mppd8qkb",
+            "name": "千问",
+            "url": "https://www.qianwen.com/",
+            "description": "",
+            "createdAt": 1779965065595,
+            "isFavorite": false,
+            "clickCount": 6,
+            "lastAccessed": 1780484232464,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "c42zef5mppdmik5",
+            "name": "Gemini",
+            "url": "https://gemini.google.com",
+            "description": "",
+            "createdAt": 1779965708405,
+            "isFavorite": true,
+            "clickCount": 17,
+            "lastAccessed": 1780830100310,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "5i4tobnmppdvsr9",
+            "name": "Deepseek",
+            "url": "https://chat.deepseek.com/",
+            "description": "",
+            "createdAt": 1779966141525,
+            "isFavorite": true,
+            "clickCount": 8,
+            "lastAccessed": 1783763904104,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "7p2y7hbmpxycno3",
+            "name": "Chatgpt",
+            "url": "https://chat.openai.com/chat",
+            "description": "",
+            "createdAt": 1780484249811,
+            "isFavorite": true,
+            "clickCount": 2,
+            "lastAccessed": 1781150864214,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "v4wqw3fmpz1lnrl",
+            "name": "Grok",
+            "url": "https://grok.com/",
+            "description": "",
+            "createdAt": 1780550174865,
+            "isFavorite": true,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "7mra7xkmpz1lsmz",
+            "name": "Perplexity",
+            "url": "https://www.perplexity.ai/",
+            "description": "",
+            "createdAt": 1780550181179,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          },
+          {
+            "type": "bookmark",
+            "id": "925o32lmpz1n617",
+            "name": "Kimi",
+            "url": "https://www.kimi.com/",
+            "description": "",
+            "createdAt": 1780550245195,
+            "isFavorite": false,
+            "clickCount": 0,
+            "lastAccessed": null,
+            "favicon": null
+          }
+        ]
+      }
+    ]
+  },
+  "depth": {
+    "type": "bookvault-depth",
+    "exportedAt": "2026-12-15T08:29:11.389Z",
+    "days": {
+      "2026-12-15": {
+        "ms": 2590076,
+        "opens": 14
+      }
+    }
+  }
+}
