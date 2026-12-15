@@ -1,12 +1,10 @@
 # BookVault
 
 本地优先的网页收藏夹。书签、图标、访问统计与使用深度都存在浏览器里，可选把 JSON 备份到你指定的文件夹。
-<img width="1910" height="925" alt="image" src="https://github.com/user-attachments/assets/bc477503-dd0a-4a00-a6a6-9159e1245254" />
-<img width="1920" height="930" alt="image" src="https://github.com/user-attachments/assets/7ee50df5-5cfb-4aed-a06b-6a13dc5987fa" />
-
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Edge-green)
-
+<img width="1910" height="925" alt="image" src="https://github.com/user-attachments/assets/bc477503-dd0a-4a00-a6a6-9159e1245254" />
+<img width="1920" height="930" alt="image" src="https://github.com/user-attachments/assets/7ee50df5-5cfb-4aed-a06b-6a13dc5987fa" />
 ## 功能
 
 - **书签管理**：文件夹嵌套、拖拽排序、收藏、搜索、右键菜单
